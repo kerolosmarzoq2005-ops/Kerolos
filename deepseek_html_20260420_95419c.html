@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيرلس مرزوق لويز | بورتفوليو</title>
+  <!-- خطوط وأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0b0c10;
+      color: #f0f0f0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* خلفية متحركة بتدرج */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #1f2833, #0b0c10);
+      z-index: -2;
+    }
+
+    .animated-bg::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at 70% 80%, #45a29e20, transparent 60%);
+      animation: rotateBg 30s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotateBg {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* خطوط متحركة خفيفة */
+    .lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, #45a29e08 0px, #45a29e08 2px, transparent 2px, transparent 10px);
+      pointer-events: none;
+      z-index: -1;
+      animation: shiftLines 15s linear infinite;
+    }
+
+    @keyframes shiftLines {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* الهيدر */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 3rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #66fcf1, #45a29e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+      position: relative;
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: skew(0deg, 0deg); opacity: 1; }
+      95% { transform: skew(2deg, 1deg); opacity: 0.9; text-shadow: 2px 0 #ff007f, -2px 0 #00ffff; }
+      96% { transform: skew(-2deg, -1deg); opacity: 1; text-shadow: none; }
+    }
+
+    nav a {
+      color: #c5c6c7;
+      margin: 0 1.2rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #66fcf1;
+      transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 0 10px #66fcf1;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 8px #66fcf1aa;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* القسم الترحيبي (هيرو) */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 80vh;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+      animation: floatIn 1.2s ease-out;
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(40px) rotateX(5deg); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero .highlight {
+      color: #66fcf1;
+      display: inline-block;
+      position: relative;
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { text-shadow: 0 0 5px #66fcf1, 0 0 15px #45a29e; }
+      50% { text-shadow: 0 0 15px #66fcf1, 0 0 30px #45a29e; }
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #c5c6c7;
+      margin-bottom: 2rem;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      text-align: center;
+      position: relative;
+    }
+
+    .profile-pic {
+      width: 280px;
+      height: 280px;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      background: linear-gradient(145deg, #1f2833, #0b0c10);
+      box-shadow: 0 20px 40px #00000080, 0 0 0 4px #66fcf1, 0 0 30px #66fcf1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      animation: morphing 8s ease-in-out infinite, floating 6s ease-in-out infinite;
+      transition: box-shadow 0.3s;
+    }
+
+    .profile-pic i {
+      font-size: 8rem;
+      color: #45a29e;
+      filter: drop-shadow(0 0 10px #66fcf1);
+    }
+
+    @keyframes morphing {
+      0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+      25% { border-radius: 58% 42% 75% 25% / 45% 55% 45% 55%; }
+      50% { border-radius: 42% 58% 30% 70% / 55% 30% 70% 45%; }
+      75% { border-radius: 70% 30% 55% 45% / 35% 65% 35% 65%; }
+      100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    }
+
+    @keyframes floating {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    /* الأزرار */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      margin: 0.5rem 0.5rem 0.5rem 0;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: transparent;
+      color: #fff;
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: #45a29e;
+      border-color: #45a29e;
+      box-shadow: 0 0 15px #45a29e80;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: #66fcf1;
+      border-color: #66fcf1;
+      box-shadow: 0 0 25px #66fcf1, inset 0 0 10px #66fcf155;
+      transform: scale(1.05);
+    }
+
+    .btn-outline {
+      border-color: #66fcf1;
+      color: #66fcf1;
+    }
+
+    .btn-outline:hover {
+      background: #66fcf1;
+      color: #0b0c10;
+      box-shadow: 0 0 25px #66fcf1;
+      transform: scale(1.05);
+    }
+
+    /* الأقسام */
+    section {
+      margin: 6rem 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, #66fcf1, transparent);
+      border-radius: 4px;
+      animation: widthPulse 3s infinite;
+    }
+
+    @keyframes widthPulse {
+      0%, 100% { width: 60%; }
+      50% { width: 80%; }
+    }
+
+    /* بطاقات المعلومات (عنّي) */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: #1f283320;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid #45a29e40;
+      border-radius: 30px;
+      padding: 2rem 1.8rem;
+      transition: all 0.4s ease;
+      box-shadow: 0 15px 35px #00000040;
+      animation: cardFadeUp 0.8s ease-out backwards;
+      animation-delay: calc(var(--i) * 0.1s);
+    }
+
+    .info-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      border-color: #66fcf1;
+      box-shadow: 0 25px 40px #00000080, 0 0 30px #66fcf155;
+    }
+
+    @keyframes cardFadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-card i {
+      font-size: 2.5rem;
+      color: #66fcf1;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .info-card p, .info-card ul {
+      color: #c5c6c7;
+      font-size: 1.1rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    .info-card li {
+      margin: 0.7rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card li i {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #45a29e;
+    }
+
+    /* أيقونة العلم */
+    .flag-icon {
+      font-size: 1.8rem;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+
+    /* المشاريع */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: #1f283380;
+      backdrop-filter: blur(8px);
+      border-radius: 25px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #45a29e30;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #66fcf120, transparent);
+      transition: left 0.6s;
+      z-index: -1;
+    }
+
+    .project-card:hover::before {
+      left: 100%;
+    }
+
+    .project-card:hover {
+      transform: perspective(800px) rotateX(2deg) rotateY(5deg);
+      box-shadow: -10px 20px 30px #00000060, 0 0 30px #45a29e;
+    }
+
+    .project-icon {
+      font-size: 3rem;
+      color: #66fcf1;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    /* الشهادات (قسم جديد) */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .certificate-card {
+      background: #1f283350;
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #66fcf140;
+      transition: all 0.3s;
+      text-align: center;
+      animation: cardFadeUp 0.8s ease-out backwards;
+      animation-delay: calc(var(--c) * 0.1s);
+    }
+
+    .certificate-card:hover {
+      transform: scale(1.03) translateY(-8px);
+      border-color: #66fcf1;
+      box-shadow: 0 20px 30px #00000060, 0 0 25px #66fcf1;
+      background: #1f283360;
+    }
+
+    .certificate-icon {
+      font-size: 3rem;
+      color: #66fcf1;
+      margin-bottom: 1rem;
+    }
+
+    .certificate-card h4 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .certificate-card p {
+      color: #c5c6c7;
+      font-size: 1rem;
+    }
+
+    .certificate-date {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #45a29e;
+    }
+
+    /* المهارات */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .skill-item {
+      background: #1f283360;
+      backdrop-filter: blur(4px);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: 1px solid #45a29e;
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px #00000030;
+      animation: skillPop 0.6s ease-out backwards;
+      animation-delay: calc(var(--j) * 0.05s);
+    }
+
+    @keyframes skillPop {
+      0% { opacity: 0; transform: scale(0.7); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .skill-item:hover {
+      background: #66fcf1;
+      color: #0b0c10;
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow: 0 15px 25px #00000060, 0 0 25px #66fcf1;
+      border-color: #fff;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      padding: 3rem 0 1rem;
+      color: #aaa;
+      border-top: 1px solid #45a29e30;
+      margin-top: 4rem;
+    }
+
+    /* زر تحميل التفاصيل */
+    .download-details {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    /* تأثيرات الظهور بالتمرير */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* تصميم متجاوب */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .section-title {
+        font-size: 2.2rem;
+      }
+      nav a {
+        margin: 0 0.8rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  <div class="lines"></div>
+
+  <div class="container">
+    <header>
+      <div class="logo">KEROLOS.</div>
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">عنّي</a>
+        <a href="#certificates">الشهادات</a>
+        <a href="#projects">المشاريع</a>
+        <a href="#skills">المهارات</a>
+      </nav>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>مرحباً، أنا <br><span class="highlight">كيرلس مرزوق لويز</span></h1>
+          <p>طالب هندسة برمجيات · مطور واجهات أمامية · مهتم بالأمن السيبراني</p>
+          <div>
+            <a href="#projects" class="btn btn-primary">أعمالي</a>
+            <a href="#" class="btn btn-outline" id="downloadBtn"><i class="fas fa-download"></i> تحميل السيرة الذاتية</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="profile-pic">
+            <i class="fas fa-code"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم عنّي -->
+    <section id="about" class="fade-section">
+      <h2 class="section-title">عنّي</h2>
+      <div class="about-grid" id="aboutContainer">
+        <!-- بطاقة النبذة -->
+        <div class="info-card" style="--i:1">
+          <i class="fas fa-user-graduate"></i>
+          <h3>نبذة</h3>
+          <p>أنا طالب جامعي أدرس هندسة البرمجيات، أنظمة التشغيل، والأمن السيبراني. أركز على تحسين نفسي وأعمل حالياً على مشاريع متوسطة المستوى. مهتم بتطوير الواجهات الأمامية مع التركيز على الأداء والأمان.</p>
+        </div>
+        <!-- بطاقة التعليم -->
+        <div class="info-card" style="--i:2">
+          <i class="fas fa-university"></i>
+          <h3>التعليم</h3>
+          <ul>
+            <li><i class="fas fa-graduation-cap"></i> تكنولوجيا المعلومات - جامعة أسيوط الجديدة التكنولوجية</li>
+            <li><i class="fas fa-calendar-alt"></i> أغسطس 2024 - مايو 2028</li>
+            <li><i class="fas fa-star"></i> التقدير: 3.8 / 95%</li>
+            <li><i class="fas fa-map-marker-alt"></i> أسيوط الجديدة، الرحاب</li>
+          </ul>
+        </div>
+        <!-- بطاقة الخبرات والدورات -->
+        <div class="info-card" style="--i:3">
+          <i class="fas fa-laptop-code"></i>
+          <h3>الخبرات والدورات</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> مطور واجهات أمامية مهتم بالتفاصيل</li>
+            <li><i class="fas fa-check-circle"></i> أساسيات قوية في C و Python</li>
+            <li><i class="fas fa-check-circle"></i> بناء تطبيقات ويب متجاوبة مع التركيز على الأمان</li>
+            <li><i class="fas fa-check-circle"></i> كتابة كود نظيف وآمن</li>
+          </ul>
+        </div>
+        <!-- بطاقة الدولة والجنسية -->
+        <div class="info-card" style="--i:4">
+          <i class="fas fa-globe-africa"></i>
+          <h3>الدولة والجنسية</h3>
+          <ul>
+            <li><i class="fas fa-flag"></i> <strong>مصر</strong> <span class="flag-icon">🇪🇬</span></li>
+            <li><i class="fas fa-passport"></i> الجنسية: مصري</li>
+            <li><i class="fas fa-city"></i> الإقامة: أسيوط الجديدة</li>
+          </ul>
+          <h3 style="margin-top:1.5rem;">اللغات</h3>
+          <ul>
+            <li><i class="fas fa-comment"></i> العربية - اللغة الأم</li>
+            <li><i class="fas fa-comment-dots"></i> الإنجليزية - مستوى محادثة</li>
+          </ul>
+        </div>
+        <!-- بطاقة التواصل (محدثة) -->
+        <div class="info-card" style="--i:5">
+          <i class="fas fa-address-card"></i>
+          <h3>تواصل</h3>
+          <ul>
+            <li><i class="fas fa-envelope"></i> Kerolosmarzoq2005@gmail.com</li>
+            <li><i class="fas fa-phone"></i> +20 103 338 867</li>
+            <li><i class="fas fa-map-pin"></i> أسيوط الجديدة، مصر</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الشهادات (جديد) -->
+    <section id="certificates" class="fade-section">
+      <h2 class="section-title">الشهادات الاحترافية</h2>
+      <div class="certificates-grid">
+        <div class="certificate-card" style="--c:1">
+          <div class="certificate-icon"><i class="fas fa-shield-virus"></i></div>
+          <h4>مقدمة في الأمن السيبراني</h4>
+          <p>Cisco Networking Academy</p>
+          <div class="certificate-date"><i class="far fa-calendar-alt"></i> 22 نوفمبر 2025</div>
+        </div>
+        <div class="certificate-card" style="--c:2">
+          <div class="certificate-icon"><i class="fab fa-js"></i></div>
+          <h4>JavaScript Essentials 1</h4>
+          <p>Cisco Networking Academy</p>
+          <div class="certificate-date"><i class="far fa-calendar-alt"></i> 2025</div>
+        </div>
+        <div class="certificate-card" style="--c:3">
+          <div class="certificate-icon"><i class="fas fa-network-wired"></i></div>
+          <h4>Networking Basics</h4>
+          <p>Cisco Networking Academy</p>
+          <div class="certificate-date"><i class="far fa-calendar-alt"></i> 2025</div>
+        </div>
+        <div class="certificate-card" style="--c:4">
+          <div class="certificate-icon"><i class="fab fa-python"></i></div>
+          <h4>Python Essentials 1</h4>
+          <p>Cisco Networking Academy</p>
+          <div class="certificate-date"><i class="far fa-calendar-alt"></i> 2025</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المشاريع -->
+    <section id="projects" class="fade-section">
+      <h2 class="section-title">أبرز المشاريع</h2>
+      <div class="projects-grid" id="projectsContainer">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>تطبيق إدارة كلمات المرور</h3>
+          <p>مشروع متوسط المستوى يدمج مبادئ الأمن السيبراني مع واجهة أمامية باستخدام HTML, CSS, JavaScript. يركز على تشفير البيانات وأفضل الممارسات الأمنية.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-code-branch"></i></div>
+          <h3>نظام إدارة المهام (C++)</h3>
+          <p>تطبيق سطح مكتب لإدارة المهام باستخدام C++ مع إدارة ديناميكية للذاكرة وهياكل بيانات مخصصة. يوضح فهم إدارة الذاكرة اليدوية والبرمجة الكائنية.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-globe"></i></div>
+          <h3>موقع شخصي متجاوب</h3>
+          <p>موقع بورتفوليو شخصي مبني بـ HTML5, CSS3, و PHP. يتميز بتصميم متجاوب وتفاعلات سلسة، مع تطبيق مبادئ أمان الويب الأساسية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- المهارات -->
+    <section id="skills" class="fade-section">
+      <h2 class="section-title">المهارات التقنية</h2>
+      <div class="skills-container" id="skillsContainer">
+        <span class="skill-item" style="--j:0">C++</span>
+        <span class="skill-item" style="--j:1">C</span>
+        <span class="skill-item" style="--j:2">Python</span>
+        <span class="skill-item" style="--j:3">HTML5</span>
+        <span class="skill-item" style="--j:4">CSS3</span>
+        <span class="skill-item" style="--j:5">JavaScript</span>
+        <span class="skill-item" style="--j:6">PHP</span>
+        <span class="skill-item" style="--j:7">Git & GitHub</span>
+        <span class="skill-item" style="--j:8">أساسيات React</span>
+        <span class="skill-item" style="--j:9">أساسيات الأمن السيبراني</span>
+        <span class="skill-item" style="--j:10">أساسيات الشبكات</span>
+        <span class="skill-item" style="--j:11">أنظمة التشغيل</span>
+      </div>
+    </section>
+
+    <!-- زر تحميل ملف JSON -->
+    <div class="download-details">
+      <button class="btn btn-primary" id="downloadJsonBtn"><i class="fas fa-file-alt"></i> تحميل السيرة الذاتية (JSON)</button>
+    </div>
+
+    <footer>
+      <p>© 2026 · كيرلس مرزوق لويز · جميع الحقوق محفوظة · صُمم بحب باستخدام CSS متطور وحركات سلسة</p>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- بيانات السيرة الذاتية المحدثة (تشمل الشهادات والبيانات الصحيحة) ----------
+      const profileData = {
+        "name": "كيرلس مرزوق لويز إبراهيم",
+        "title": "طالب هندسة برمجيات · مطور واجهات أمامية · مهتم بالأمن السيبراني",
+        "email": "Kerolosmarzoq2005@gmail.com",
+        "phone": "+20103338867",
+        "location": "أسيوط الجديدة، مصر",
+        "nationality": "مصري",
+        "country": "مصر",
+        "bio": "أنا طالب جامعي أدرس هندسة البرمجيات، أنظمة التشغيل، والأمن السيبراني. أركز على تحسين نفسي وأعمل حالياً على مشاريع متوسطة المستوى. مهتم بتطوير الواجهات الأمامية مع التركيز على الأداء والأمان.",
+        "education": "تكنولوجيا المعلومات - جامعة أسيوط الجديدة التكنولوجية (أغسطس 2024 - مايو 2028) · التقدير: 3.8 / 95%",
+        "experience": [
+          "مطور واجهات أمامية مهتم بالتفاصيل",
+          "أساسيات قوية في C و Python",
+          "بناء تطبيقات ويب متجاوبة مع التركيز على الأمان",
+          "كتابة كود نظيف وآمن"
+        ],
+        "languages": ["العربية (اللغة الأم)", "الإنجليزية (مستوى محادثة)"],
+        "certificates": [
+          { "name": "Introduction to Cybersecurity", "issuer": "Cisco Networking Academy", "date": "22 Nov 2025" },
+          { "name": "JavaScript Essentials 1", "issuer": "Cisco Networking Academy", "date": "2025" },
+          { "name": "Networking Basics", "issuer": "Cisco Networking Academy", "date": "2025" },
+          { "name": "Python Essentials 1", "issuer": "Cisco Networking Academy", "date": "2025" }
+        ],
+        "skills": ["C++", "C", "Python", "HTML5", "CSS3", "JavaScript", "PHP", "Git & GitHub", "أساسيات React", "أساسيات الأمن السيبراني", "أساسيات الشبكات", "أنظمة التشغيل"],
+        "projects": [
+          {
+            "name": "تطبيق إدارة كلمات المرور",
+            "desc": "مشروع متوسط المستوى يدمج مبادئ الأمن السيبراني مع واجهة أمامية باستخدام HTML, CSS, JavaScript. يركز على تشفير البيانات وأفضل الممارسات الأمنية.",
+            "icon": "fa-shield-alt"
+          },
+          {
+            "name": "نظام إدارة المهام (C++)",
+            "desc": "تطبيق سطح مكتب لإدارة المهام باستخدام C++ مع إدارة ديناميكية للذاكرة وهياكل بيانات مخصصة. يوضح فهم إدارة الذاكرة اليدوية والبرمجة الكائنية.",
+            "icon": "fa-code-branch"
+          },
+          {
+            "name": "موقع شخصي متجاوب",
+            "desc": "موقع بورتفوليو شخصي مبني بـ HTML5, CSS3, و PHP. يتميز بتصميم متجاوب وتفاعلات سلسة، مع تطبيق مبادئ أمان الويب الأساسية.",
+            "icon": "fa-globe"
+          }
+        ]
+      };
+
+      // ---------- زر تحميل ملف JSON ----------
+      document.getElementById('downloadJsonBtn').addEventListener('click', function() {
+        const jsonStr = JSON.stringify(profileData, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kerolos_marzoq_cv.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // زر التحميل الآخر في الهيرو
+      document.getElementById('downloadBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('downloadJsonBtn').click();
+      });
+
+      // ---------- تأثيرات الظهور عند التمرير ----------
+      const sections = document.querySelectorAll('.fade-section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      sections.forEach(section => observer.observe(section));
+
+      // حركة parallax بسيطة
+      document.addEventListener('mousemove', (e) => {
+        const bg = document.querySelector('.animated-bg');
+        const moveX = (e.clientX / window.innerWidth) * 20 - 10;
+        const moveY = (e.clientY / window.innerHeight) * 20 - 10;
+        bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        document.querySelector('.animated-bg').style.transform = 'translate(0,0)';
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
